@@ -23,3 +23,4 @@ footer .in{max-width:860px;margin:0 auto;padding:16px}
 .capa img{width:120px;height:120px;border-radius:26px}
 .capa h1{font-size:40px;margin-top:16px}
 .capa p{margin:8px auto;color:var(--suave)}
+.botao{display:inline-block;background:var(--verde);color:#fff;padding:12px 24px;border-radius:10px;text-decoration:none;font-weight:600;margin-top:12px}
