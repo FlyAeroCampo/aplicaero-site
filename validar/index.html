@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validar documento - AplicAero</title>
+<link rel="stylesheet" href="../estilo.css">
+<style>
+  main { max-width: 720px; margin: 0 auto; padding: 24px 16px; }
+  form { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+  input { flex: 1; min-width: 240px; padding: 10px; font-size: 16px; }
+  button { padding: 10px 18px; font-size: 16px; cursor: pointer; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; }
+  .ok { color: #1b5e20; font-weight: bold; }
+  .erro { color: #b71c1c; font-weight: bold; }
+  small { color: #555; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Validar documento</h1>
+  <p>Digite o código do documento (impresso no PDF) para ver quem o assinou.</p>
+  <form id="f">
+    <input id="codigo" placeholder="Código do documento" autocomplete="off" required>
+    <button type="submit">Validar</button>
+  </form>
+  <div id="resultado"></div>
+  <p><small>Esta página mostra apenas a identificação dos signatários. Dados da fazenda e do contratante não são exibidos.</small></p>
+</main>
+<script>
+  // Preencher com a chave ANON (pública) do Supabase. NUNCA colocar a sb_secret aqui.
+  const SUPABASE_URL = 'https://dhchwvpiiexsbcnbhnae.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_OnU86FEqhPIXPvIba7Eq_Q_0VECgiZI';
+
+  const NOMES = {
+    tecnico: 'Técnico agrícola executor',
+    piloto: 'Piloto agrícola',
+    agronomo: 'Engenheiro agrônomo',
+    preposto: 'Proprietário ou preposto'
+  };
+  const SIGLAS = { tecnico: 'CFTA', piloto: 'ANAC', agronomo: 'CREA', preposto: 'CPF' };
+  const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+  const el = document.getElementById('resultado');
+  const campo = document.getElementById('codigo');
+
+  function esc(s) {
+    return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  function dataHora(iso) {
+    return new Date(iso).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+  }
+
+  async function validar(codigo) {
+    codigo = codigo.trim();
+    if (!UUID.test(codigo)) {
+      el.innerHTML = '<p class="erro">Código inválido. Confira o código impresso no PDF.</p>';
+      return;
+    }
+    el.textContent = 'Consultando...';
+    try {
+      const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/validar_documento', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_ANON_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_ANON_KEY
+        },
+        body: JSON.stringify({ p_id: codigo })
+      });
+      if (!r.ok) throw new Error(r.status);
+      const dados = await r.json();
+      if (!dados.length) {
+        el.innerHTML = '<p class="erro">Nenhuma assinatura encontrada para este código.</p>';
+        return;
+      }
+      const linhas = dados.map(d => `<tr>
+        <td>${esc(NOMES[d.papel] || d.papel)}</td>
+        <td>${esc(d.nome)}</td>
+        <td>${d.registro ? esc(SIGLAS[d.papel] || 'Registro') + ': ' + esc(d.registro) : '-'}</td>
+        <td>${esc(dataHora(d.assinado_em))}</td></tr>`).join('');
+      el.innerHTML = `<p class="ok">Assinaturas registradas neste documento: ${dados.length}</p>
+        <table><tr><th>Papel</th><th>Nome</th><th>Registro</th><th>Data/hora</th></tr>${linhas}</table>`;
+    } catch (e) {
+      el.innerHTML = '<p class="erro">Não foi possível consultar agora. Tente novamente em instantes.</p>';
+    }
+  }
+
+  document.getElementById('f').addEventListener('submit', e => {
+    e.preventDefault();
+    validar(campo.value);
+  });
+  const url = new URLSearchParams(location.search).get('codigo');
+  if (url) { campo.value = url; validar(url); }
+</script>
+</body>
+</html>
