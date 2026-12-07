@@ -32,7 +32,7 @@
     <a class="botao" href="#contato">Solicitar apresentação</a>
     <a class="botao sec2" href="validar/">Validar documento</a>
   </div>
-  <video class="video" controls playsinline preload="metadata" poster="poster.jpg" aria-label="Vídeo de apresentação do AplicAero">
+  <video class="video" id="apresentacao" controls playsinline preload="metadata" poster="poster.jpg" aria-label="Vídeo de apresentação do AplicAero">
     <source src="AplicAero.mp4" type="video/mp4">
     Seu navegador não reproduz vídeo.
   </video>
@@ -130,6 +130,18 @@
     var m = document.querySelector(".menu .botao");
     if (m) m.href = url;
   }
+</script>
+<script>
+  // Computador (tela larga): video horizontal. Celular: video vertical.
+  (function(){
+    var v=document.getElementById("apresentacao");
+    if(v && window.matchMedia("(min-width: 900px) and (orientation: landscape)").matches){
+      v.classList.add("horizontal");
+      v.setAttribute("poster","poster_h.jpg");
+      v.querySelector("source").setAttribute("src","AplicAero_horizontal.mp4");
+      v.load();
+    }
+  })();
 </script>
 </body>
 </html>
