@@ -19,7 +19,15 @@
     <source src="AplicAero.mp4" type="video/mp4">
     Seu navegador não reproduz vídeo.
   </video>
-  <p>Contato: aplicaero2026@gmail.com</p>
+  <p><a class="botao" id="contato" href="mailto:aplicaero2026@gmail.com">Falar com a gente</a></p>
+  <script>
+    // Coloque aqui o numero do WhatsApp com 55 + DDD, so digitos. Ex.: "5518999999999"
+    var WHATSAPP = "";
+    var MENSAGEM = "Olá, quero saber mais sobre o AplicAero.";
+    if (WHATSAPP) {
+      document.getElementById("contato").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(MENSAGEM);
+    }
+  </script>
 </main>
 <footer><div class="in"><a href="validar/">Validar documento</a> &middot; <a href="privacidade/">Política de Privacidade</a></div></footer>
 </body>
