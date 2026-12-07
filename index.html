@@ -3,32 +3,133 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AplicAero</title>
-<meta name="description" content="AplicAero: relatórios de aplicação aérea e gestão para empresas de aviação agrícola.">
+<title>AplicAero | Relatórios de aplicação aérea e gestão para aviação agrícola</title>
+<meta name="description" content="AplicAero: relatórios de aplicação aérea com assinatura digital, validação por código e gestão completa para empresas de aviação agrícola.">
 <link rel="icon" href="logo.png">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<main class="capa">
-  <img src="logo.png" alt="Logo do AplicAero">
-  <h1><span style="color:var(--verde)">Aplic</span><span style="color:var(--dourado)">Aero</span></h1>
-  <p>Relatórios de aplicação aérea e gestão para empresas de aviação agrícola.</p>
-  <p>Em breve.</p>
-  <p><a class="botao" href="validar/">Validar documento</a></p>
+<header class="menu"><div class="in">
+  <a class="marca" href="#inicio"><img src="logo.png" alt="Logo do AplicAero"><span style="color:var(--verde)">Aplic</span><span style="color:var(--dourado)">Aero</span></a>
+  <nav>
+    <a href="#problema">O desafio</a>
+    <a href="#como">Como funciona</a>
+    <a href="#recursos">Funcionalidades</a>
+    <a href="#validacao">Validação</a>
+    <a href="#seguranca">Segurança</a>
+    <a href="#faq">Dúvidas</a>
+  </nav>
+  <a class="botao" href="#contato">Solicitar apresentação</a>
+</div></header>
+
+<main class="home" id="inicio">
+
+<section class="heroi"><div class="in">
+  <div class="texto">
+    <span class="etiqueta">Para empresas de aviação agrícola</span>
+    <h1>Relatórios de aplicação aérea e gestão da operação em um só lugar.</h1>
+    <p class="lead">Do relatório assinado em campo ao painel do administrador: menos papel, mais controle e documentos que podem ser conferidos por qualquer pessoa.</p>
+    <a class="botao" href="#contato">Solicitar apresentação</a>
+    <a class="botao sec2" href="validar/">Validar documento</a>
+  </div>
   <video class="video" controls playsinline preload="metadata" poster="poster.jpg" aria-label="Vídeo de apresentação do AplicAero">
     <source src="AplicAero.mp4" type="video/mp4">
     Seu navegador não reproduz vídeo.
   </video>
-  <p><a class="botao" id="contato" href="mailto:aplicaero2026@gmail.com">Entrar em contato</a></p>
-  <script>
-    // Coloque aqui o numero do WhatsApp com 55 + DDD, so digitos. Ex.: "5518999999999"
-    var WHATSAPP = "";
-    var MENSAGEM = "Olá, quero saber mais sobre o AplicAero.";
-    if (WHATSAPP) {
-      document.getElementById("contato").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(MENSAGEM);
-    }
-  </script>
+</div></section>
+
+<section class="sec faixa" id="problema"><div class="in">
+  <h2>O desafio da operação</h2>
+  <p class="sub">Relatório em papel, assinatura que se perde, dados espalhados em planilhas. Quando o cliente ou a fiscalização pede o documento, o tempo passa.</p>
+  <div class="grade">
+    <div class="cartao"><h3>Documentos dispersos</h3><p>Relatórios, assinaturas e registros ficam em lugares diferentes e difíceis de reunir.</p></div>
+    <div class="cartao"><h3>Campo sem sinal</h3><p>Boa parte da operação acontece longe da internet, onde um sistema comum não funciona.</p></div>
+    <div class="cartao"><h3>Confiança no documento</h3><p>Quem recebe o relatório precisa ter como conferir se ele é autêntico.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="como"><div class="in">
+  <h2>Como funciona</h2>
+  <p class="sub">Um fluxo simples, do campo ao escritório.</p>
+  <ol class="passos">
+    <li><b>Registro</b><span>O relatório da aplicação é preenchido no aplicativo, no próprio campo.</span></li>
+    <li><b>Assinatura digital</b><span>Cada profissional assina com nome e registro profissional. Sem internet, a assinatura fica na fila e é enviada ao sincronizar.</span></li>
+    <li><b>Documento em PDF</b><span>O relatório assinado é gerado e fica disponível ao administrador.</span></li>
+    <li><b>Validação</b><span>Qualquer pessoa confere a autenticidade pelo código do documento.</span></li>
+  </ol>
+</div></section>
+
+<section class="sec faixa" id="recursos"><div class="in">
+  <h2>Funcionalidades</h2>
+  <p class="sub">Além do relatório, o AplicAero apoia a gestão da empresa.</p>
+  <div class="grade">
+    <div class="cartao"><h3>Relatórios de aplicação</h3><p>Registro completo da operação, com assinaturas dos profissionais envolvidos.</p></div>
+    <div class="cartao"><h3>Funciona offline</h3><p>Trabalhe sem sinal; os dados e as assinaturas são enviados quando a conexão voltar.</p></div>
+    <div class="cartao"><h3>Painel do administrador</h3><p>Visão geral da operação e dos relatórios da empresa.</p></div>
+    <div class="cartao"><h3>Comissões</h3><p>Controle de comissões por profissional.</p></div>
+    <div class="cartao"><h3>Estoque</h3><p>Acompanhamento do estoque da operação.</p></div>
+    <div class="cartao"><h3>Manutenção</h3><p>Registro e acompanhamento da manutenção das aeronaves.</p></div>
+    <div class="cartao"><h3>Recursos humanos</h3><p>Cadastro e informações da equipe.</p></div>
+    <div class="cartao"><h3>Vencimentos</h3><p>Controle de prazos e validades para não ser pego de surpresa.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="telas"><div class="in">
+  <h2>O aplicativo</h2>
+  <p class="sub">Telas do AplicAero no celular e o relatório em PDF.</p>
+  <div class="telas">
+    <div class="tela">Tela do aplicativo<br>(em breve)</div>
+    <div class="tela">Assinatura<br>(em breve)</div>
+    <div class="tela">Painel do administrador<br>(em breve)</div>
+    <div class="tela">Relatório em PDF<br>(em breve)</div>
+  </div>
+</div></section>
+
+<section class="sec faixa" id="validacao"><div class="in">
+  <h2>Validação de documentos</h2>
+  <p class="sub">Cada relatório assinado tem um código. Com ele, qualquer pessoa confere online quem assinou, a função, o registro profissional e a data e hora da assinatura.</p>
+  <a class="botao" href="validar/">Validar um documento</a>
+</div></section>
+
+<section class="sec" id="seguranca"><div class="in">
+  <h2>Segurança e privacidade</h2>
+  <p class="sub">A validação pública mostra somente os dados da assinatura. Dados de fazendas e contratantes não aparecem.</p>
+  <ul class="lista">
+    <li>Assinatura digital com nome e registro profissional (CFTA, ANAC, CREA ou CPF, conforme a função).</li>
+    <li>Conferência de autenticidade pelo código do documento.</li>
+    <li>Cada empresa acessa apenas os próprios dados.</li>
+    <li>Tratamento de dados conforme a LGPD. Veja a <a href="privacidade/">Política de Privacidade</a>.</li>
+  </ul>
+</div></section>
+
+<section class="sec faixa" id="faq"><div class="in">
+  <h2>Perguntas frequentes</h2>
+  <details><summary>Funciona sem internet?</summary><p>Sim. O registro e as assinaturas ficam guardados no aparelho e são enviados quando houver conexão.</p></details>
+  <details><summary>Como conferir se um relatório é autêntico?</summary><p>Na página de validação, informe o código do documento. O sistema mostra quem assinou, a função, o registro e a data.</p></details>
+  <details><summary>Os dados dos meus clientes ficam expostos na validação?</summary><p>Não. A consulta pública exibe apenas os dados das assinaturas.</p></details>
+  <details><summary>Para quem é o AplicAero?</summary><p>Para empresas de aviação agrícola que querem organizar relatórios e a gestão da operação.</p></details>
+  <details><summary>Como contratar ou conhecer melhor?</summary><p>Solicite uma apresentação pelo botão de contato e retornaremos.</p></details>
+</div></section>
+
+<section class="sec cta" id="contato"><div class="in">
+  <h2>Conheça o AplicAero</h2>
+  <p>Solicite uma apresentação e veja como o sistema se encaixa na sua operação.</p>
+  <a class="botao" id="contato-btn" href="mailto:aplicaero2026@gmail.com?subject=Solicitar%20apresenta%C3%A7%C3%A3o">Solicitar apresentação</a>
+</div></section>
+
 </main>
-<footer><div class="in"><a href="validar/">Validar documento</a> &middot; <a href="privacidade/">Política de Privacidade</a></div></footer>
+<footer><div class="in"><a href="validar/">Validar documento</a> &middot; <a href="privacidade/">Política de Privacidade</a> &middot; aplicaero2026@gmail.com</div></footer>
+<script>
+  // Numero do WhatsApp com 55 + DDD, so digitos. Ex.: "5518999999999"
+  var WHATSAPP = "";
+  var MENSAGEM = "Olá, quero solicitar uma apresentação do AplicAero.";
+  if (WHATSAPP) {
+    var url = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(MENSAGEM);
+    var b = document.getElementById("contato-btn");
+    if (b) b.href = url;
+    var m = document.querySelector(".menu .botao");
+    if (m) m.href = url;
+  }
+</script>
 </body>
 </html>
