@@ -82,9 +82,38 @@
         <td>${esc(dataHora(d.assinado_em))}</td></tr>`).join('');
       el.innerHTML = `<p class="ok">Assinaturas registradas neste documento: ${dados.length}</p>
         <table><tr><th>Papel</th><th>Nome</th><th>Registro</th><th>Data/hora</th></tr>${linhas}</table>`;
+      conferirArquivo(codigo);
     } catch (e) {
       el.innerHTML = '<p class="erro">Não foi possível consultar agora. Tente novamente em instantes.</p>';
     }
+  }
+
+  // Conferencia do arquivo PDF: o navegador calcula o SHA-256 do arquivo (ele nao e enviado a ninguem)
+  async function conferirArquivo(codigo) {
+    try {
+      const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/validar_documento_hashes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + SUPABASE_ANON_KEY },
+        body: JSON.stringify({ p_id: codigo })
+      });
+      if (!r.ok) return;
+      const hashes = (await r.json()).map(h => h.hash.toLowerCase());
+      if (!hashes.length) return;
+      const caixa = document.createElement('div');
+      caixa.innerHTML = `<h2>Conferir o arquivo PDF</h2>
+        <p>Selecione o PDF que você recebeu. A conferência é feita no seu aparelho; o arquivo não é enviado.</p>
+        <input type="file" id="arq" accept="application/pdf"><div id="resArq"></div>`;
+      el.appendChild(caixa);
+      caixa.querySelector('#arq').addEventListener('change', async ev => {
+        const f = ev.target.files[0]; if (!f) return;
+        const buf = await f.arrayBuffer();
+        const dig = await crypto.subtle.digest('SHA-256', buf);
+        const hex = [...new Uint8Array(dig)].map(b => b.toString(16).padStart(2, '0')).join('');
+        caixa.querySelector('#resArq').innerHTML = hashes.includes(hex)
+          ? '<p class="ok">Arquivo autêntico: é idêntico ao PDF gerado pelo AplicAero.</p>'
+          : '<p class="erro">Este arquivo NÃO corresponde a nenhum PDF gerado para este código. Pode ter sido alterado.</p>';
+      });
+    } catch (e) {}
   }
 
   document.getElementById('f').addEventListener('submit', e => {
