@@ -82,10 +82,31 @@
         <td>${esc(dataHora(d.assinado_em))}</td></tr>`).join('');
       el.innerHTML = `<p class="ok">Assinaturas registradas neste documento: ${dados.length}</p>
         <table><tr><th>Papel</th><th>Nome</th><th>Registro</th><th>Data/hora</th></tr>${linhas}</table>`;
+      conferirAlteracoes(codigo);
       conferirArquivo(codigo);
     } catch (e) {
       el.innerHTML = '<p class="erro">Não foi possível consultar agora. Tente novamente em instantes.</p>';
     }
+  }
+
+  // Aviso de correcoes feitas depois da assinatura (so as datas)
+  async function conferirAlteracoes(codigo) {
+    try {
+      const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/validar_documento_alteracoes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + SUPABASE_ANON_KEY },
+        body: JSON.stringify({ p_id: codigo })
+      });
+      if (!r.ok) return;
+      const alt = await r.json();
+      if (!alt.length) return;
+      const aviso = document.createElement('p');
+      aviso.className = 'erro';
+      aviso.innerHTML = 'Atenção: este documento foi alterado depois de assinado. ' +
+        (alt.length === 1 ? 'Data da alteração: ' : 'Datas das alterações: ') +
+        alt.map(a => esc(dataHora(a.alterado_em))).join('; ') + '.';
+      el.insertBefore(aviso, el.firstChild.nextSibling);
+    } catch (e) {}
   }
 
   // Conferencia do arquivo PDF: o navegador calcula o SHA-256 do arquivo (ele nao e enviado a ninguem)
