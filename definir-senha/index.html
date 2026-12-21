@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Definir senha | AplicAero</title>
+<link rel="icon" href="../logo.png">
+<link rel="stylesheet" href="../estilo.css">
+<style>
+  form{display:grid;gap:12px;max-width:380px;margin:16px 0}
+  label{font-weight:600;font-size:14px}
+  input{width:100%;padding:11px;font-size:16px;border:1px solid var(--linha);border-radius:8px;background:var(--fundo);color:var(--texto)}
+  button{padding:12px 18px;font-size:16px;font-weight:600;border:0;border-radius:10px;background:var(--verde);color:#fff;cursor:pointer}
+  button[disabled]{opacity:.6;cursor:default}
+  .msg{padding:10px 12px;border-radius:8px;max-width:380px}
+  .erro{background:#fdecea;color:#b71c1c}
+  .ok{background:#e8f5e9;color:#1b5e20}
+  .oculto{display:none}
+</style>
+</head>
+<body>
+<header class="topo"><div class="in">
+  <img src="../logo.png" alt="">
+  <a class="marca" href="../">Aplic<span>Aero</span></a>
+</div></header>
+<main>
+  <h1>Definir sua senha</h1>
+
+  <div id="invalido" class="oculto">
+    <p class="msg erro">Este link não é válido ou já expirou.</p>
+    <p>Peça ao administrador da sua empresa para enviar um novo convite, ou use a opção "Esqueci a senha" na tela de entrada do app.</p>
+  </div>
+
+  <div id="area" class="oculto">
+    <p>Escolha a senha que você vai usar para entrar no app AplicAero.</p>
+    <form id="f" autocomplete="on">
+      <div>
+        <label for="s1">Nova senha (mínimo 8 caracteres)</label>
+        <input id="s1" type="password" minlength="8" autocomplete="new-password" required>
+      </div>
+      <div>
+        <label for="s2">Repita a senha</label>
+        <input id="s2" type="password" minlength="8" autocomplete="new-password" required>
+      </div>
+      <div id="aviso" class="msg erro oculto"></div>
+      <button id="b" type="submit">Salvar senha</button>
+    </form>
+  </div>
+
+  <div id="pronto" class="oculto">
+    <p class="msg ok">Senha definida com sucesso.</p>
+    <p>Agora abra o app AplicAero e entre com o seu e-mail e a senha que você acabou de escolher.</p>
+  </div>
+</main>
+<footer><div class="in">AplicAero · aplicaero2026@gmail.com</div></footer>
+
+<script>
+  // Chave pública (publishable) do Supabase. NUNCA colocar a sb_secret aqui.
+  const SUPABASE_URL = 'https://dhchwvpiiexsbcnbhnae.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_OnU86FEqhPIXPvIba7Eq_Q_0VECgiZI';
+
+  const $ = id => document.getElementById(id);
+  const mostrar = id => $(id).classList.remove('oculto');
+
+  // O link do e-mail traz o acesso temporário depois do "#"
+  const hash = new URLSearchParams(location.hash.replace(/^#/, ''));
+  const token = hash.get('access_token');
+  const tipo = hash.get('type');
+  // Tira o token da barra de endereço
+  history.replaceState(null, '', location.pathname);
+
+  if (!token || (tipo && tipo !== 'recovery' && tipo !== 'invite')) {
+    mostrar('invalido');
+  } else {
+    mostrar('area');
+  }
+
+  function aviso(t) {
+    $('aviso').textContent = t;
+    mostrar('aviso');
+  }
+
+  $('f').addEventListener('submit', async e => {
+    e.preventDefault();
+    $('aviso').classList.add('oculto');
+    const s1 = $('s1').value, s2 = $('s2').value;
+    if (s1.length < 8) return aviso('A senha precisa ter pelo menos 8 caracteres.');
+    if (s1 !== s2) return aviso('As duas senhas não são iguais.');
+    $('b').disabled = true;
+    try {
+      const r = await fetch(SUPABASE_URL + '/auth/v1/user', {
+        method: 'PUT',
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Authorization': 'Bearer ' + token,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ password: s1 })
+      });
+      if (r.ok) {
+        $('area').classList.add('oculto');
+        mostrar('pronto');
+        return;
+      }
+      const d = await r.json().catch(() => ({}));
+      const m = (d.msg || d.message || d.error_description || '').toLowerCase();
+      if (r.status === 401 || r.status === 403) {
+        $('area').classList.add('oculto');
+        mostrar('invalido');
+      } else if (m.includes('different from the old')) {
+        aviso('Escolha uma senha diferente da anterior.');
+      } else if (m.includes('weak') || m.includes('password')) {
+        aviso('Senha fraca. Use letras e números, com pelo menos 8 caracteres.');
+      } else {
+        aviso('Não foi possível salvar. Tente de novo em instantes.');
+      }
+    } catch (_) {
+      aviso('Sem conexão. Confira a internet e tente de novo.');
+    }
+    $('b').disabled = false;
+  });
+</script>
+</body>
+</html>
